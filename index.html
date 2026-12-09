@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#efece4" />
+  <title>QUASE — Museu das Decisões Não Tomadas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="constellation" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <button class="brand" id="brandButton" aria-label="Voltar ao início">
+      <span class="brand-mark"></span>
+      QUASE
+    </button>
+    <nav class="nav" aria-label="Navegação principal">
+      <button class="nav-link active" data-view="gallery">A galeria</button>
+      <button class="nav-link" data-view="about">Sobre</button>
+    </nav>
+    <button class="add-button" id="openModal">
+      <span>Adicionar quase</span>
+      <span class="plus">+</span>
+    </button>
+  </header>
+
+  <main>
+    <section id="galleryView" class="view active">
+      <div class="hero">
+        <p class="eyebrow"><span class="live-dot"></span> arquivo vivo · <span id="countLabel">000</span> quase registrados</p>
+        <h1>O museu do que<br /><em>por pouco</em> aconteceu.</h1>
+        <p class="intro">Um lugar para guardar decisões que existiram por um instante e depois desapareceram.</p>
+      </div>
+
+      <div class="controls">
+        <div class="filters" role="group" aria-label="Filtrar pela categoria">
+          <button class="filter active" data-category="todos">Tudo</button>
+          <button class="filter" data-category="amor">Amor</button>
+          <button class="filter" data-category="vida">Vida</button>
+          <button class="filter" data-category="palavras">Palavras</button>
+          <button class="filter" data-category="lugar">Lugar</button>
+          <button class="filter" data-category="sonho">Sonho</button>
+        </div>
+        <button class="shuffle" id="shuffleButton" aria-label="Embaralhar registros">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          Aleatório
+        </button>
+      </div>
+
+      <div class="museum-grid" id="museumGrid"></div>
+    </section>
+
+    <section id="aboutView" class="view about-view">
+      <div class="about-number">01</div>
+      <div class="about-copy">
+        <p class="eyebrow">Manifesto do impossível quase</p>
+        <h2>Nem toda vida acontece em linha reta.</h2>
+        <p>QUASE é um museu coletivo feito de desvios: os livros não escritos, os abraços não dados, os empregos não aceitos e as palavras que voltaram para a boca.</p>
+        <p>Ao registrar um quase, você transforma uma ausência em uma pequena constelação. Anônimo, leve e temporário — o museu muda sempre que alguém o visita.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="almostModal">
+    <form method="dialog" id="almostForm">
+      <button class="close-modal" type="button" id="closeModal" aria-label="Fechar">×</button>
+      <p class="eyebrow">novo registro</p>
+      <h2>Eu quase…</h2>
+      <label for="almostText" class="sr-only">Sua história</label>
+      <textarea id="almostText" maxlength="90" placeholder="disse a verdade quando tive a chance…" required></textarea>
+      <div class="form-footer">
+        <div class="categories" role="group" aria-label="Escolha uma categoria">
+          <button type="button" class="category active" data-category="amor">Amor</button>
+          <button type="button" class="category" data-category="vida">Vida</button>
+          <button type="button" class="category" data-category="palavras">Palavras</button>
+          <button type="button" class="category" data-category="lugar">Lugar</button>
+          <button type="button" class="category" data-category="sonho">Sonho</button>
+        </div>
+        <button class="submit-button" type="submit">Registrar no museu <span>→</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
